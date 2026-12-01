@@ -1,0 +1,13 @@
+# Cocogitto config — https://docs.cocogitto.io/reference/config.html
+tag_prefix = "v"
+ignore_merge_commits = true
+branch_whitelist = ["main"]
+
+[git_hooks.commit-msg]
+script = """#!/bin/sh
+set -e
+cog verify --file "$1"
+"""
+
+[changelog]
+path = "CHANGELOG.md"
