@@ -19,6 +19,14 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --all-targets --locked -- -D warnings
 
+  deny:
+    name: cargo-deny
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # Advisories, licenses, duplicate crates and sources, as configured in deny.toml.
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
   build:
     name: build (${{ matrix.target }})
     runs-on: ${{ matrix.os }}

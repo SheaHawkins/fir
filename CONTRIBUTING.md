@@ -15,6 +15,10 @@ Rust is pinned to **1.100** in `rust-toolchain.toml`; `rustup` installs it autom
 
 CI fails on any formatting diff or clippy warning.
 
+Dependencies are checked with [cargo-deny](https://embarkstudios.github.io/cargo-deny/)
+(`cargo deny check`, configured in `deny.toml`): no known security advisories, and only
+permissive licenses compatible with MIT.
+
 ## Commits
 
 Commit messages must follow [Conventional Commits](https://www.conventionalcommits.org/),
