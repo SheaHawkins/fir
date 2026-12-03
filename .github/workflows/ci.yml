@@ -26,6 +26,9 @@ jobs:
       - uses: actions/checkout@v4
       # Advisories, licenses, duplicate crates and sources, as configured in deny.toml.
       - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          # Match rust-toolchain.toml; the action runs in its own container.
+          rust-version: "1.100"
 
   build:
     name: build (${{ matrix.target }})
@@ -47,7 +50,7 @@ jobs:
       - run: cargo build --release --locked --target ${{ matrix.target }}
       - name: Smoke test
         shell: bash
-        run: ./target/${{ matrix.target }}/release/fir
+        run: ./target/${{ matrix.target }}/release/fir --version
       - uses: actions/upload-artifact@v4
         with:
           name: fir-${{ matrix.target }}
