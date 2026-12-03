@@ -13,7 +13,7 @@ jobs:
     name: fmt + clippy
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # rust-toolchain.toml pins the version; rustup installs it on first use.
       - run: rustup show active-toolchain || rustup toolchain install
       - run: cargo fmt --all --check
@@ -23,7 +23,7 @@ jobs:
     name: cargo-deny
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Advisories, licenses, duplicate crates and sources, as configured in deny.toml.
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
@@ -44,14 +44,14 @@ jobs:
           - { os: macos-15-intel,   target: x86_64-apple-darwin }
           - { os: macos-15,         target: aarch64-apple-darwin }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: rustup show active-toolchain || rustup toolchain install
       - run: cargo test --locked --target ${{ matrix.target }}
       - run: cargo build --release --locked --target ${{ matrix.target }}
       - name: Smoke test
         shell: bash
         run: ./target/${{ matrix.target }}/release/fir --version
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fir-${{ matrix.target }}
           path: |
